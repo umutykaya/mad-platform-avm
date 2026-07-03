@@ -66,7 +66,6 @@ jobs:
 
       # plan requires Azure creds – only runs when secrets are set
       - name: Terraform Plan
-        if: env.AZURE_CLIENT_ID != ''
         run: |
           cp terraform.tfvars.example terraform.tfvars
           terraform plan -var-file=terraform.tfvars
