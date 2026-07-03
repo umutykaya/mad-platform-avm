@@ -3,7 +3,7 @@
 # ---------------------------------------------------------------------------
 
 terraform {
-  required_version = ">= 1.5"
+  required_version = ">= 1.10"
 
   # Uncomment and configure for real deployments:
   # backend "azurerm" {
