@@ -14,7 +14,7 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 3.110"
+      version = ">= 4.37.0, < 5.0.0"
     }
     databricks = {
       source  = "databricks/databricks"
@@ -28,7 +28,7 @@ terraform {
 # ---------------------------------------------------------------------------
 module "resource_group" {
   source  = "Azure/avm-res-resources-resourcegroup/azurerm"
-  version = "0.1.0"
+  version = "0.2.0"
 
   name     = "rg-mad-${var.team_name}-${var.environment}"
   location = var.location
@@ -52,11 +52,11 @@ resource "azurerm_user_assigned_identity" "team" {
 # ---------------------------------------------------------------------------
 module "storage" {
   source  = "Azure/avm-res-storage-storageaccount/azurerm"
-  version = "0.2.9"
+  version = "0.7.3"
 
-  name                = "stmad${var.team_name}${var.environment}"
-  resource_group_name = module.resource_group.name
-  location            = var.location
+  name      = "stmad${var.team_name}${var.environment}"
+  parent_id = module.resource_group.resource_id
+  location  = var.location
 
   account_kind             = "StorageV2"
   account_tier             = "Standard"
@@ -84,7 +84,7 @@ module "storage" {
 # Storage container (data boundary)
 resource "azurerm_storage_container" "team_data" {
   name                  = "${var.team_name}-data"
-  storage_account_name  = module.storage.name
+  storage_account_id    = module.storage.resource_id
   container_access_type = "private"
 }
 
