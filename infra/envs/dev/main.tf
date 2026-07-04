@@ -26,6 +26,13 @@ provider "azurerm" {
   # subscription_id is read from ARM_SUBSCRIPTION_ID env var
 }
 
+module "shared" {
+  source = "../../modules/shared"
+
+  environment = "dev"
+  location    = var.location
+}
+
 module "analytics" {
   source = "../../modules/team-workspace"
 
