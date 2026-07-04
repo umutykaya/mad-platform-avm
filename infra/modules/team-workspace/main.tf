@@ -64,7 +64,7 @@ module "storage" {
   is_hns_enabled           = true  # ADLS Gen2
 
   blob_properties = {
-    versioning_enabled = true
+    # versioning_enabled is not supported on HNS/ADLS Gen2 accounts
     delete_retention_policy = {
       days = 7
     }
